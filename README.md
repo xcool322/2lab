@@ -27,7 +27,7 @@ INNER JOIN categories c
 
 **Результат виконання:**
 ```
--- Вставте скріншот або текст результату (перші 10 рядків)
+screenshot/IMG_20261228_062557_786.jpg
 
 ```
 
@@ -38,13 +38,20 @@ INNER JOIN categories c
 **Завдання 1.2:** LEFT JOIN - клієнти з кількістю замовлень
 
 ```sql
--- Вставте ваш SQL код тут
+SELECT
+    c.contact_name,
+    o.order_id,
+    o.order_date,
+    o.order_status
+FROM customers c
+LEFT JOIN orders o
+    ON c.customer_id = o.customer_id;
 
 ```
 
 **Результат виконання:**
 ```
--- Вставте результат
+screenshot/IMG_20261228_062602_101.jpg
 
 ```
 
@@ -55,13 +62,24 @@ INNER JOIN categories c
 **Завдання 1.3:** Множинне з'єднання - детальна інформація про замовлення
 
 ```sql
--- Вставте ваш SQL код тут (з'єднання 4-5 таблиць)
+SELECT
+    o.order_id,
+    c.contact_name,
+    e.first_name,
+    e.last_name,
+    o.order_date,
+    o.order_status
+FROM orders o
+INNER JOIN customers c
+    ON o.customer_id = c.customer_id
+INNER JOIN employees e
+    ON o.employee_id = e.employee_id;
 
 ```
 
 **Результат виконання:**
 ```
--- Вставте результат
+screenshot/IMG_20261228_062606_435.jpg
 
 ```
 
@@ -74,39 +92,58 @@ INNER JOIN categories c
 **Завдання 2.1:** Статистика товарів за категоріями
 
 ```sql
--- COUNT, AVG, MIN, MAX по категоріях
+SELECT
+    COUNT(*) AS total_products,
+    SUM(unit_price) AS total_price,
+    AVG(unit_price) AS average_price,
+    MIN(unit_price) AS min_price,
+    MAX(unit_price) AS max_price
+FROM products;
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
+screenshot/IMG_20261228_062608_824.jpg
 
 ```
 
 **Завдання 2.2:** Продажі за регіонами з використанням HAVING
 
 ```sql
--- SUM, GROUP BY, HAVING
+SELECT
+    c.category_name,
+    COUNT(p.product_id) AS product_count
+FROM categories c
+LEFT JOIN products p
+    ON c.category_id = p.category_id
+GROUP BY c.category_id, c.category_name
+ORDER BY product_count DESC;
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
-
+screenshot/IMG_20261228_062611_072.jpg
 ```
 
 **Завдання 2.3:** Постачальники з кількістю товарів більше 2
 
 ```sql
--- Запит з HAVING
+SELECT
+    c.category_name,
+    COUNT(p.product_id) AS product_count
+FROM categories c
+INNER JOIN products p
+    ON c.category_id = p.category_id
+GROUP BY c.category_id, c.category_name
+HAVING COUNT(p.product_id) > 2;
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
+screenshot/IMG_20261228_062613_896.jpg
 
 ```
 
@@ -117,39 +154,60 @@ INNER JOIN categories c
 **Завдання 3.1:** Товари з ціною вище середньої по категорії
 
 ```sql
--- Корельований підзапит
+SELECT
+    product_name,
+    unit_price
+FROM products
+WHERE unit_price > (
+    SELECT AVG(unit_price)
+    FROM products
+);
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
+screenshot/IMG_20261228_062616_399.jpg
 
 ```
 
 **Завдання 3.2:** Клієнти з замовленнями у 2024 році
 
 ```sql
--- Підзапит з IN
+SELECT
+    c.contact_name,
+    (
+        SELECT COUNT(*)
+        FROM orders o
+        WHERE o.customer_id = c.customer_id
+    ) AS order_count
+FROM customers c;
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
+screenshot/IMG_20261228_062618_236.jpg
 
 ```
 
 **Завдання 3.3:** Товари з загальною кількістю продажів
 
 ```sql
--- Підзапит у SELECT
+SELECT
+    contact_name,
+    city
+FROM customers
+WHERE customer_id IN (
+    SELECT customer_id
+    FROM orders
+);
 
 ```
 
 **Результат виконання:**
 ```
--- Результат
+screenshot/IMG_20261228_062621_403.jpg
 
 ```
 
@@ -312,6 +370,6 @@ INNER JOIN categories c
 
 ## Висновки
 
-**Самооцінка**: [ваша оцінка роботи, 3-5]
+**Самооцінка**: [ваша оцінка роботи, 3]
 
-**Обгрунтування**: [обґрунтування самооцінки]
+**Обгрунтування**: [зроблено тільки завдання 1 рівня]
